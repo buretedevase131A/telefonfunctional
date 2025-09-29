@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telefon cu aplicații</title>
+  <style>
+    /* --- CSS Combinat --- */
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://i.imgur.com/Fp4rwxu.png") no-repeat center center;
+      background-size: contain;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .phone {
+      width: 350px;
+      height: 700px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      border-radius: 30px;
+      background: rgba(209, 209, 209, 0.2);
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Numele animat sus */
+    .username {
+      position: absolute;
+      top: 50px;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .username span {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 5px #0044ff, 0 0 10px #00aeff, 0 0 20px #12bcff;
+      animation: wave 3s infinite;
+    }
+
+    .username span:nth-child(1) { animation-delay: 0s; }
+    .username span:nth-child(2) { animation-delay: 0.1s; }
+    .username span:nth-child(3) { animation-delay: 0.2s; }
+    .username span:nth-child(4) { animation-delay: 0.3s; }
+    .username span:nth-child(5) { animation-delay: 0.4s; }
+    .username span:nth-child(6) { animation-delay: 0.5s; }
+    .username span:nth-child(7) { animation-delay: 0.6s; }
+
+    @keyframes wave {
+      0% { transform: translateY(0px); text-shadow: 0 0 5px #0077ff,0 0 10px #0077ff,0 0 20px #ff00dd; }
+      50% { transform: translateY(-8px); text-shadow: 0 0 10px #f5d000,0 0 20px #f5d000,0 0 30px #ff00dd; }
+      100% { transform: translateY(0px); text-shadow: 0 0 5px #ff00f2,0 0 10px #ff00f2,0 0 20px #ff00dd; }
+    }
+
+    .clock {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ffffff;
+      margin-top:-16%;
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .app {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .app img {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      margin-bottom: 5px;
+    }
+
+    .app-name {
+      font-size: 12px;
+      color: #000000;
+      text-align: center;
+    }
+
+    .app:hover { transform: scale(1.2); }
+
+    .home-button {
+      margin-top: 0%;
+    }
+
+    .home-button button {
+      padding: 2px 100px;
+      font-size: 16px;
+      border-radius: 15px;
+      border: none;
+      background-color: #000000;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .home-button button:hover { transform: scale(1.1); }
+
+    /* Responsive */
+    @media screen and (max-width: 400px) {
+      .phone { width: 90%; height: auto; }
+      .app { width: 50px; height: 50px; }
+      .clock { font-size: 1.2rem; margin-top: 80px; }
+      .home-button button { padding: 8px 40px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="screen">
+      <!-- Nume animat + link -->
+      <a href="https://www.exemplu.com" target="_blank" class="username">
+        <span>D</span><span>a</span><span>r</span><span>y</span><span>i</span><span>u</span><span>s</span>
+      </a>
+
+      <!-- Ceas -->
+      <div class="clock" id="clock">00:00:00</div>
+
+      <!-- Aplicații -->
+      <div class="apps">
+        <a class="app instagram" href="https://www.instagram.com/daryius.s" target="_blank">
+          <img src="https://i.imgur.com/wCzvxv9.png" alt="Instagram">
+          <span class="app-name">Instagram</span>
+        </a>
+        <a class="app facebook" href="https://www.facebook.com/@DaryiusST" target="_blank">
+          <img src="https://i.imgur.com/i4IyEvl.png" alt="Facebook">
+          <span class="app-name">Facebook</span>
+        </a>
+        <a class="app youtube" href="https://www.youtube.com/" target="_blank">
+          <img src="https://i.imgur.com/mqEkf3w.png" alt="YouTube">
+          <span class="app-name">YouTube</span>
+        </a>
+      </div>
+
+      <!-- Buton Home -->
+      <div class="home-button">
+        <button onclick="goHome()"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ceas funcțional
+    function updateClock() {
+      const clock = document.getElementById('clock');
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2,'0');
+      const minutes = String(now.getMinutes()).padStart(2,'0');
+      const seconds = String(now.getSeconds()).padStart(2,'0');
+      clock.textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Buton Home
+    function goHome() {
+      window.close();
+    }
+  </script>
+</body>
+</html>
